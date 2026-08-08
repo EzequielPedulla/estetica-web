@@ -4,7 +4,7 @@
   border-radius: 2px;
   font-family: var(--font-body), sans-serif;
   font-weight: 500;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 1.5px;
   text-transform: uppercase;
   transition: opacity 0.15s ease;
@@ -27,5 +27,5 @@
 .compact {
   align-self: flex-start;
   padding: 10px 22px;
-  font-size: 12px;
+  font-size: 13px;
 }

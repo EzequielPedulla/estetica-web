@@ -17,13 +17,15 @@
   padding: 0;
 }
 
-html,
-body {
+html {
   max-width: 100vw;
   overflow-x: hidden;
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
+  max-width: 100vw;
   background: var(--white);
   color: var(--text);
   font-family: var(--font-body), sans-serif;
