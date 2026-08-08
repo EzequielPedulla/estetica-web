@@ -6,10 +6,10 @@ export default function Footer() {
     <footer className={styles.footer}>
       <Image
         className={styles.logo}
-        src="/logo.png"
+        src="/logo-arriba.svg"
         alt="Diamond Estudio"
-        width={590}
-        height={316}
+        width={200}
+        height={97}
       />
       Servicio de belleza + formación académica · Barrio Marítimo
     </footer>

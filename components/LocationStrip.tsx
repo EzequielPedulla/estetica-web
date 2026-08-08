@@ -2,7 +2,7 @@ import styles from "./LocationStrip.module.css";
 
 export default function LocationStrip() {
   return (
-    <div className={styles.strip} id="ubicacion">
+    <div className={styles.strip}>
       <div className="container">
         <div>
           <span className={styles.label}>Ubicación</span>

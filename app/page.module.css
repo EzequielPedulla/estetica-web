@@ -1,7 +1,19 @@
 .note {
-  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 76px;
+  overflow: hidden;
+  padding: 0 24px;
   background: var(--brown);
   color: var(--white);
   font-size: 13px;
   text-align: center;
+}
+
+.noteLogo {
+  width: auto;
+  height: 60px;
+  flex-shrink: 0;
+  filter: brightness(0) invert(1);
 }
