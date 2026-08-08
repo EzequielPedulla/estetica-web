@@ -1,0 +1,7 @@
+.note {
+  padding: 12px 24px;
+  background: var(--brown);
+  color: var(--white);
+  font-size: 13px;
+  text-align: center;
+}

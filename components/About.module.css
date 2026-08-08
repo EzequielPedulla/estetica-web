@@ -1,0 +1,51 @@
+.about {
+  padding: 80px 24px;
+  background: var(--white);
+}
+
+.wrap {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+@media (max-width: 800px) {
+  .wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+.iconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px;
+  background: var(--blush);
+  border-radius: 16px;
+}
+
+.iconWrap img {
+  max-width: 220px;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--pink-strong);
+}
+
+.about h2 {
+  margin-bottom: 16px;
+  font-size: 30px;
+}
+
+.about p {
+  margin-bottom: 14px;
+  color: var(--text-muted);
+  font-size: 15px;
+}

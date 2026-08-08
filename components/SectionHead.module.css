@@ -1,0 +1,25 @@
+.sectionHead {
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto 48px;
+}
+
+.sectionHead h2 {
+  font-size: 32px;
+}
+
+.sectionHead p {
+  color: var(--text-muted);
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--pink-strong);
+}

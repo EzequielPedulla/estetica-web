@@ -1,0 +1,13 @@
+.footer {
+  padding: 36px 24px;
+  text-align: center;
+  background: var(--brown-dark);
+  color: var(--blush);
+  font-size: 12px;
+}
+
+.logo {
+  height: 34px;
+  width: auto;
+  margin: 0 auto 10px;
+}

@@ -1,0 +1,38 @@
+.cursos {
+  padding: 80px 24px;
+  background: var(--beige);
+}
+
+.wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 760px) {
+  .wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 26px;
+  background: var(--white);
+  border-radius: 14px;
+}
+
+.card h3 {
+  margin-bottom: 4px;
+  font-size: 19px;
+}
+
+.price {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--brown);
+}

@@ -1,0 +1,40 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--blush);
+}
+
+.nav :global(.container) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.logo {
+  height: 46px;
+  width: auto;
+}
+
+.links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  color: var(--text);
+}
+
+.links a:hover {
+  color: var(--brown);
+}
+
+@media (max-width: 760px) {
+  .links {
+    display: none;
+  }
+}
