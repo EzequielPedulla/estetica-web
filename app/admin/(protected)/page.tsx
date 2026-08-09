@@ -1,5 +1,4 @@
 import { createClient } from "@/lib/supabase/server";
-import LogoutButton from "./LogoutButton";
 
 export default async function AdminPage() {
   const supabase = await createClient();
@@ -8,11 +7,9 @@ export default async function AdminPage() {
   } = await supabase.auth.getUser();
 
   return (
-    <div style={{ padding: 40 }}>
-      <h1>Panel Diamond Estudio</h1>
-      <p>Hola, {user?.email}</p>
-      <p>Acá van a ir los CRUD de servicios y cursos.</p>
-      <LogoutButton />
+    <div>
+      <h1>Hola, {user?.email}</h1>
+      <p>Elegí una sección del menú para empezar a editar.</p>
     </div>
   );
 }
