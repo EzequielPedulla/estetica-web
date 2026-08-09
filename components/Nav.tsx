@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./Nav.module.css";
 import WhatsAppButton from "./WhatsAppButton";
+import HomeLink from "./HomeLink";
 
 const links = [
   { href: "#somos", label: "Quiénes somos" },
@@ -19,14 +20,16 @@ export default function Nav() {
   return (
     <nav className={styles.nav}>
       <div className="container">
-        <Image
-          className={styles.logo}
-          src="/logo.png"
-          alt="Diamond Estudio"
-          width={590}
-          height={316}
-          priority
-        />
+        <HomeLink>
+          <Image
+            className={styles.logo}
+            src="/logo.png"
+            alt="Diamond Estudio"
+            width={590}
+            height={316}
+            priority
+          />
+        </HomeLink>
         <ul className={styles.links}>
           {links.map((link) => (
             <li key={link.href}>
@@ -36,7 +39,7 @@ export default function Nav() {
         </ul>
         <WhatsAppButton
           className={styles.desktopOnly}
-          message="Hola! Quiero reservar un turno en Diamond Estudio"
+          message="Hola! Quiero reservar un turno"
         >
           Reservar
         </WhatsAppButton>

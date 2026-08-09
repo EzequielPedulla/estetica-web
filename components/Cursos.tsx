@@ -24,16 +24,15 @@ export default function Cursos() {
         <SectionHead
           eyebrow="Formación académica"
           title="Cursos"
-          description="[Placeholder] Cursos y precios reales a cargar — estructura de ejemplo abajo."
-          isPlaceholder
+          description="Formate con nosotras y sumate a nuestra comunidad de alumnas certificadas."
         />
         <div className={styles.wrap}>
           {CURSOS.map((curso) => (
             <div className={styles.card} key={curso.name}>
               <div>
                 <h3>{curso.name}</h3>
-                <div className={`${styles.price} placeholder`}>
-                  $ a definir · próxima fecha a confirmar
+                <div className={styles.price}>
+                  Próxima fecha a confirmar — consultá cupos por WhatsApp
                 </div>
               </div>
               <WhatsAppButton variant="outline" message={curso.message}>

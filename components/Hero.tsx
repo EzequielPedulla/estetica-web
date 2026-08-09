@@ -14,9 +14,8 @@ export default function Hero() {
         height={316}
         priority
       />
-      <p className={`${styles.tag} placeholder`}>
-        [Placeholder] Servicio de belleza y formación académica en Barrio
-        Marítimo. Más de 1.000 alumnas certificadas.
+      <p className={styles.tag}>
+        Servicio de belleza y formación académica en Barrio Marítimo.
       </p>
       <div className={styles.ctas}>
         <WhatsAppButton message="Hola! Quiero reservar un turno en Diamond Estudio">

@@ -17,15 +17,18 @@ export default function About() {
           <div>
             <span className={styles.eyebrow}>Quiénes somos</span>
             <h2>La historia de Diamond</h2>
-            <p className="placeholder">
-              [Placeholder] Acá va la descripción del lugar: quién lo fundó,
-              hace cuánto trabajan, qué las distingue y qué pueden esperar
-              las clientas al visitarlas. Ailen nos pasa el texto y lo
-              cargamos tal cual.
+            <p>
+              Diamond Estudio nació con la idea de ofrecer un espacio donde
+              la técnica y el buen trato van de la mano. Desde nuestro local
+              en Barrio Marítimo acompañamos a cada clienta en un proceso
+              pensado a su medida, con materiales de calidad y resultados
+              prolijos y duraderos.
             </p>
-            <p className="placeholder">
-              [Placeholder] Segundo párrafo — filosofía del estudio,
-              formación académica, comunidad de alumnas certificadas.
+            <p>
+              Además de nuestros servicios de belleza, formamos a futuras
+              profesionales a través de nuestros cursos, transmitiendo la
+              misma pasión y cuidado por el detalle que nos identifica en
+              cada trabajo.
             </p>
           </div>
         </div>

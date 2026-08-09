@@ -3,10 +3,26 @@ import SectionHead from "./SectionHead";
 import WhatsAppButton from "./WhatsAppButton";
 
 const SERVICES = [
-  { name: "Uñas esculpidas" },
-  { name: "Pestañas" },
-  { name: "Cejas" },
-  { name: "Skincare" },
+  {
+    name: "Uñas esculpidas",
+    price: "Desde $29.000",
+    desc: "Esculpidas, kapping y esmaltado semipermanente con terminación prolija.",
+  },
+  {
+    name: "Pestañas",
+    price: "Desde $31.000",
+    desc: "Extensiones clásicas, efecto húmedo y diseños volumen a tu gusto.",
+  },
+  {
+    name: "Cejas",
+    price: "Desde $15.000",
+    desc: "Perfilado, henna y brow lamination para una mirada definida.",
+  },
+  {
+    name: "Skincare",
+    price: "Consultar",
+    desc: "Tratamientos faciales para cuidar y renovar tu piel.",
+  },
 ];
 
 export default function Services() {
@@ -16,19 +32,14 @@ export default function Services() {
         <SectionHead
           eyebrow="Catálogo"
           title="Servicios"
-          description="[Placeholder] Servicios y precios reales a cargar cuando los mande Ailen — dejo la estructura armada con ejemplos."
-          isPlaceholder
+          description="Técnicas de uñas, pestañas, cejas y skincare pensadas para cada clienta."
         />
         <div className={styles.grid}>
           {SERVICES.map((service) => (
             <div className={styles.card} key={service.name}>
               <h3>{service.name}</h3>
-              <div className={`${styles.price} placeholder`}>
-                $ a definir
-              </div>
-              <p className={`${styles.desc} placeholder`}>
-                [Placeholder] Descripción corta del servicio.
-              </p>
+              <div className={styles.price}>{service.price}</div>
+              <p className={styles.desc}>{service.desc}</p>
               <WhatsAppButton
                 message={`Hola! Quiero reservar un turno para ${service.name}`}
               >
