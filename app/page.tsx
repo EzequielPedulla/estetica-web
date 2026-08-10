@@ -3,6 +3,7 @@ import styles from "./page.module.css";
 import HomeLink from "@/components/HomeLink";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
+import MarqueeBanner from "@/components/MarqueeBanner";
 import About from "@/components/About";
 import LocationStrip from "@/components/LocationStrip";
 import Services from "@/components/Services";
@@ -29,6 +30,7 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
+        <MarqueeBanner />
         <About />
         <LocationStrip />
         <Services />
