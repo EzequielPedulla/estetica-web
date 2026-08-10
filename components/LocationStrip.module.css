@@ -1,6 +1,6 @@
 .strip {
   padding: 28px 24px;
-  background: var(--beige-2);
+  background: var(--pink);
 }
 
 .strip :global(.container) {
