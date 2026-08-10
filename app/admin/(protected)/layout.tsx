@@ -3,6 +3,8 @@ import Link from "next/link";
 import LogoutButton from "../LogoutButton";
 import styles from "./admin-layout.module.css";
 
+export const dynamic = "force-dynamic";
+
 export default function ProtectedAdminLayout({
   children,
 }: {
