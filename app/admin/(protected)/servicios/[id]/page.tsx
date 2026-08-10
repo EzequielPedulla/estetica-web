@@ -3,6 +3,8 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import ServiceForm from "../ServiceForm";
 import { updateService } from "../actions";
 
+export const dynamic = "force-dynamic";
+
 export default async function EditarServicioPage({
   params,
 }: {

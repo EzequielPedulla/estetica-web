@@ -4,6 +4,8 @@ import { deleteService, toggleServiceActive } from "./actions";
 import DeleteButton from "./DeleteButton";
 import styles from "./servicios.module.css";
 
+export const dynamic = "force-dynamic";
+
 type Service = {
   id: string;
   name: string;
