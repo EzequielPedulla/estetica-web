@@ -43,11 +43,10 @@
 
 .eyebrow {
   display: block;
-  margin-bottom: 10px;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 3px;
-  text-transform: uppercase;
+  margin-bottom: 2px;
+  font-family: var(--font-script), cursive;
+  font-size: 30px;
+  font-weight: 400;
   color: var(--pink-strong);
 }
 

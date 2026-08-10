@@ -1,14 +1,14 @@
 :root {
   --white: #ffffff;
   --pink: #f9c5dc;
-  --pink-strong: #f3a6c6;
+  --pink-strong: #ad1457;
   --beige: #e8d4cd;
   --beige-2: #dcc5b7;
   --blush: #f2dddc;
   --brown: #7b5e58;
   --brown-dark: #5b4640;
   --text: #4a3a36;
-  --text-muted: #93807b;
+  --text-muted: #73605a;
 }
 
 * {

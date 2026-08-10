@@ -1,6 +1,6 @@
 .strip {
   padding: 28px 24px;
-  background: var(--beige-2);
+  background: var(--pink);
 }
 
 .strip :global(.container) {
@@ -22,5 +22,5 @@
   font-size: 12px;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--brown);
+  color: var(--brown-dark);
 }

@@ -8,7 +8,7 @@ export default function About() {
         <div className={styles.wrap}>
           <div className={styles.iconWrap}>
             <Image
-              src="/diamond-icon-small.jpg"
+              src="/diamond-icon-small.png"
               alt="Diamond Estudio"
               width={500}
               height={625}
