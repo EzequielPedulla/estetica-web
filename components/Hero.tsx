@@ -7,17 +7,16 @@ import { buildWhatsAppLink } from "@/lib/whatsapp";
 export default function Hero() {
   return (
     <section className={styles.hero}>
-      <Image
-        className={styles.logo}
-        src="/logo.png"
-        alt="Diamond Estudio"
-        width={590}
-        height={316}
-        priority
-      />
-      <p className={styles.tag}>
-        Servicio de belleza y formación académica en Barrio Marítimo.
-      </p>
+      <div className={styles.imageWrap}>
+        <Image
+          className={styles.image}
+          src="/fondo-inicio.jpeg"
+          alt="Fachada de Diamond Beauty Estudio: tu momento empieza acá"
+          width={1488}
+          height={744}
+          priority
+        />
+      </div>
       <div className={styles.ctas}>
         <WhatsAppButton message="Hola! Quiero reservar un turno en Diamond Estudio">
           Reservar por WhatsApp
