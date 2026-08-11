@@ -1,3 +1,4 @@
+import Image from "next/image";
 import styles from "./Services.module.css";
 import SectionHead from "./SectionHead";
 import WhatsAppButton from "./WhatsAppButton";
@@ -8,13 +9,14 @@ type Service = {
   name: string;
   price: string;
   description: string;
+  image_url: string | null;
 };
 
 export default async function Services() {
   const supabase = await createClient();
   const { data: services, error } = await supabase
     .from("services")
-    .select("id, name, price, description")
+    .select("id, name, price, description, image_url")
     .eq("active", true)
     .order("sort_order")
     .returns<Service[]>();
@@ -34,14 +36,27 @@ export default async function Services() {
         <div className={styles.grid}>
           {(services ?? []).map((service) => (
             <div className={styles.card} key={service.id}>
-              <h3>{service.name}</h3>
-              <div className={styles.price}>{service.price}</div>
-              <p className={styles.desc}>{service.description}</p>
-              <WhatsAppButton
-                message={`Hola! Quiero reservar un turno para ${service.name}`}
-              >
-                Reservar
-              </WhatsAppButton>
+              {service.image_url && (
+                <div className={styles.imageWrap}>
+                  <Image
+                    src={service.image_url}
+                    alt={service.name}
+                    fill
+                    sizes="(max-width: 700px) 100vw, 33vw"
+                    className={styles.image}
+                  />
+                </div>
+              )}
+              <div className={styles.body}>
+                <h3>{service.name}</h3>
+                <div className={styles.price}>{service.price}</div>
+                <p className={styles.desc}>{service.description}</p>
+                <WhatsAppButton
+                  message={`Hola! Quiero reservar un turno para ${service.name}`}
+                >
+                  Reservar
+                </WhatsAppButton>
+              </div>
             </div>
           ))}
         </div>

@@ -14,7 +14,7 @@ export default async function EditarServicioPage({
   const supabase = createAdminClient();
   const { data: service } = await supabase
     .from("services")
-    .select("id, name, price, description, sort_order, active")
+    .select("id, name, price, description, sort_order, active, image_url")
     .eq("id", id)
     .single();
 

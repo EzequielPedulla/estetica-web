@@ -19,7 +19,10 @@ export default function DeleteButton({ id, name, action }: DeleteButtonProps) {
       }}
     >
       <input type="hidden" name="id" value={id} />
-      <button type="submit" className={styles.danger}>
+      <button
+        type="submit"
+        className={`${styles.actionBtn} ${styles.danger}`}
+      >
         Borrar
       </button>
     </form>

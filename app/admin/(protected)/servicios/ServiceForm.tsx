@@ -1,3 +1,4 @@
+import Image from "next/image";
 import styles from "./servicios.module.css";
 
 type ServiceFormProps = {
@@ -9,6 +10,7 @@ type ServiceFormProps = {
     description?: string;
     sort_order?: number;
     active?: boolean;
+    image_url?: string | null;
   };
 };
 
@@ -48,6 +50,34 @@ export default function ServiceForm({
           rows={3}
         />
       </label>
+
+      {defaultValues?.image_url && (
+        <div className={styles.currentImage}>
+          <Image
+            src={defaultValues.image_url}
+            alt=""
+            width={120}
+            height={90}
+            className={styles.currentImagePreview}
+          />
+          <label className={styles.checkboxLabel}>
+            <input type="checkbox" name="remove_image" />
+            Quitar imagen actual
+          </label>
+        </div>
+      )}
+      <label>
+        {defaultValues?.image_url ? "Reemplazar imagen" : "Imagen"}
+        <input
+          type="file"
+          name="image"
+          accept="image/png,image/jpeg,image/webp,image/gif"
+        />
+        <span className={styles.hint}>
+          Se optimiza y comprime automáticamente al guardar.
+        </span>
+      </label>
+
       <label>
         Orden (menor número aparece primero)
         <input
