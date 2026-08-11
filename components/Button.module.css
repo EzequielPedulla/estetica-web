@@ -7,11 +7,8 @@
   font-size: 14px;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  transition: opacity 0.15s ease;
-}
-
-.btn:hover {
-  opacity: 0.85;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .primary {
@@ -19,9 +16,20 @@
   color: var(--white);
 }
 
+.primary:hover {
+  background: var(--pink);
+  color: var(--brown-dark);
+}
+
 .outline {
   border: 1px solid var(--brown);
   color: var(--brown);
+}
+
+.outline:hover {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: var(--brown-dark);
 }
 
 .compact {

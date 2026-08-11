@@ -14,7 +14,7 @@ export default function About() {
               height={625}
             />
           </div>
-          <div>
+          <div className={styles.info}>
             <span className={styles.eyebrow}>Quiénes somos</span>
             <h2>La historia de Diamond</h2>
             <p>

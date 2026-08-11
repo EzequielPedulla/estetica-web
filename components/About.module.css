@@ -10,7 +10,15 @@
   align-items: center;
 }
 
+.info {
+  text-align: center;
+}
+
 @media (max-width: 800px) {
+  .about {
+    padding: 40px 24px 64px;
+  }
+
   .wrap {
     grid-template-columns: 1fr;
   }
@@ -45,18 +53,18 @@
   display: block;
   margin-bottom: 2px;
   font-family: var(--font-script), cursive;
-  font-size: 30px;
+  font-size: 32px;
   font-weight: 400;
   color: var(--pink-strong);
 }
 
 .about h2 {
   margin-bottom: 16px;
-  font-size: 32px;
+  font-size: 36px;
 }
 
 .about p {
   margin-bottom: 14px;
   color: var(--text-muted);
-  font-size: 16px;
+  font-size: 18px;
 }
