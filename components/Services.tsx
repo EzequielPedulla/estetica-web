@@ -9,6 +9,7 @@ type Service = {
   name: string;
   price: string;
   description: string;
+  whatsapp_message: string | null;
   image_url: string | null;
 };
 
@@ -16,7 +17,7 @@ export default async function Services() {
   const supabase = await createClient();
   const { data: services, error } = await supabase
     .from("services")
-    .select("id, name, price, description, image_url")
+    .select("id, name, price, description, whatsapp_message, image_url")
     .eq("active", true)
     .order("sort_order")
     .returns<Service[]>();
@@ -52,7 +53,10 @@ export default async function Services() {
                 <div className={styles.price}>{service.price}</div>
                 <p className={styles.desc}>{service.description}</p>
                 <WhatsAppButton
-                  message={`Hola! Quiero reservar un turno para ${service.name}`}
+                  message={
+                    service.whatsapp_message ||
+                    `Hola! Quiero reservar un turno para ${service.name}`
+                  }
                 >
                   Reservar
                 </WhatsAppButton>

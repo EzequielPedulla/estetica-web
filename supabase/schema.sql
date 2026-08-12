@@ -47,3 +47,8 @@ insert into courses (name, whatsapp_message, sort_order) values
   ('Curso de uñas esculpidas', 'Hola! Quiero inscribirme al curso de uñas esculpidas', 1),
   ('Curso de pestañas', 'Hola! Quiero inscribirme al curso de pestañas', 2),
   ('Curso de cejas y diseño', 'Hola! Quiero inscribirme al curso de cejas y diseño', 3);
+
+-- Migración: mensaje de WhatsApp personalizado por servicio (opcional).
+-- Si el campo queda vacío, el sitio arma el mensaje automáticamente con el nombre del servicio.
+-- Correr solo esta línea en Supabase Dashboard -> SQL Editor -> Run.
+alter table services add column if not exists whatsapp_message text;

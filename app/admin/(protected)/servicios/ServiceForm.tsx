@@ -8,6 +8,7 @@ type ServiceFormProps = {
     name?: string;
     price?: string;
     description?: string;
+    whatsapp_message?: string | null;
     sort_order?: number;
     active?: boolean;
     image_url?: string | null;
@@ -49,6 +50,21 @@ export default function ServiceForm({
           defaultValue={defaultValues?.description}
           rows={3}
         />
+      </label>
+      <label>
+        Mensaje de WhatsApp (opcional)
+        <input
+          type="text"
+          name="whatsapp_message"
+          defaultValue={defaultValues?.whatsapp_message ?? ""}
+          placeholder={`Hola! Quiero reservar un turno para ${
+            defaultValues?.name || "este servicio"
+          }`}
+        />
+        <span className={styles.hint}>
+          Si lo dejás vacío, se arma automáticamente con el nombre del
+          servicio.
+        </span>
       </label>
 
       {defaultValues?.image_url && (
