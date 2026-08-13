@@ -5,8 +5,10 @@
 
 .header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   padding: 16px 24px;
   background: var(--white);
   border-bottom: 1px solid var(--beige-2);
@@ -14,6 +16,7 @@
 
 .nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 20px;
   font-size: 14px;
 }
@@ -30,4 +33,19 @@
   max-width: 960px;
   margin: 0 auto;
   padding: 32px 24px;
+}
+
+@media (max-width: 600px) {
+  .header {
+    padding: 14px 16px;
+  }
+
+  .nav {
+    gap: 14px;
+    font-size: 13px;
+  }
+
+  .main {
+    padding: 20px 16px;
+  }
 }

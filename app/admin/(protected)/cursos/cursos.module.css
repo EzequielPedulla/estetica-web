@@ -1,7 +1,9 @@
 .header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   margin-bottom: 20px;
 }
 
@@ -11,14 +13,20 @@
   color: var(--white);
   border-radius: 6px;
   font-size: 14px;
+  white-space: nowrap;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 12px;
+  background: var(--white);
 }
 
 .table {
   width: 100%;
+  min-width: 720px;
   border-collapse: collapse;
-  background: var(--white);
-  border-radius: 12px;
-  overflow: hidden;
 }
 
 .table th,
@@ -113,6 +121,7 @@
 
 .currentImage {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 14px;
 }
