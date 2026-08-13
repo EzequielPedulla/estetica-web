@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import styles from "./LogoutButton.module.css";
 
 export default function LogoutButton() {
   const router = useRouter();
@@ -14,7 +15,7 @@ export default function LogoutButton() {
   }
 
   return (
-    <button onClick={handleLogout} style={{ cursor: "pointer" }}>
+    <button onClick={handleLogout} className={styles.logoutBtn}>
       Cerrar sesión
     </button>
   );

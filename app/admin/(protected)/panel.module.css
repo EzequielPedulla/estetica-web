@@ -1,0 +1,64 @@
+.title {
+  margin-bottom: 4px;
+  font-size: 24px;
+}
+
+.subtitle {
+  margin-bottom: 28px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  background: var(--white);
+  border: 1px solid var(--beige-2);
+  border-radius: 12px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  border-color: var(--brown);
+}
+
+.cardEyebrow {
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.cardCount {
+  margin: 6px 0 2px;
+  font-family: var(--font-heading), serif;
+  font-size: 40px;
+  color: var(--brown-dark);
+}
+
+.cardMeta {
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.cardLink {
+  margin-top: auto;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--brown);
+}
+
+.card:hover .cardLink {
+  color: var(--pink-strong);
+}
