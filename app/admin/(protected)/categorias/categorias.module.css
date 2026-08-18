@@ -28,6 +28,15 @@
   border: 1px solid var(--beige-2);
 }
 
+.rowForm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 220px;
+}
+
 .nameInput {
   flex: 1;
   min-width: 160px;

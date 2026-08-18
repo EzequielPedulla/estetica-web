@@ -44,33 +44,31 @@ export default async function CategoriasPage() {
 
       <div className={styles.list}>
         {(categories ?? []).map((category) => (
-          <form
-            action={updateCategory}
-            className={styles.row}
-            key={category.id}
-          >
-            <input type="hidden" name="id" value={category.id} />
-            <input
-              type="text"
-              name="name"
-              defaultValue={category.name}
-              className={styles.nameInput}
-              required
-            />
-            <input
-              type="number"
-              name="sort_order"
-              defaultValue={category.sort_order}
-              className={styles.orderInput}
-              aria-label="Orden"
-            />
+          <div className={styles.row} key={category.id}>
+            <form action={updateCategory} className={styles.rowForm}>
+              <input type="hidden" name="id" value={category.id} />
+              <input
+                type="text"
+                name="name"
+                defaultValue={category.name}
+                className={styles.nameInput}
+                required
+              />
+              <input
+                type="number"
+                name="sort_order"
+                defaultValue={category.sort_order}
+                className={styles.orderInput}
+                aria-label="Orden"
+              />
+              <button type="submit" className={styles.actionBtn}>
+                Guardar
+              </button>
+            </form>
             <span className={styles.count}>
               {counts.get(category.id) ?? 0} servicio(s)
             </span>
             <div className={styles.rowActions}>
-              <button type="submit" className={styles.actionBtn}>
-                Guardar
-              </button>
               <DeleteButton
                 id={category.id}
                 name={category.name}
@@ -78,7 +76,7 @@ export default async function CategoriasPage() {
                 action={deleteCategory}
               />
             </div>
-          </form>
+          </div>
         ))}
         {(categories ?? []).length === 0 && (
           <p className={styles.empty}>Todavía no hay categorías cargadas.</p>
