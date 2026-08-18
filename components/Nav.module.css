@@ -148,9 +148,16 @@
 
   .mobileLinks {
     display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    box-shadow: 0 16px 28px rgba(0, 0, 0, 0.12);
   }
 
   .mobileLinksOpen {
     max-height: 520px;
+    overflow-y: auto;
   }
 }
