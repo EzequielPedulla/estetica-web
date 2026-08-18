@@ -3,6 +3,7 @@ import styles from "./Services.module.css";
 import SectionHead from "./SectionHead";
 import WhatsAppButton from "./WhatsAppButton";
 import { createClient } from "@/lib/supabase/server";
+import { slugify } from "@/lib/slugify";
 
 type Service = {
   id: string;
@@ -18,18 +19,6 @@ type Category = {
   id: string;
   name: string;
 };
-
-const DIACRITICS_RE = new RegExp("[̀-ͯ]", "g");
-
-function slugify(text: string) {
-  return text
-    .normalize("NFD")
-    .replace(DIACRITICS_RE, "")
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
-}
 
 export default async function Services() {
   const supabase = await createClient();

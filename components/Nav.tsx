@@ -6,6 +6,12 @@ import Link from "next/link";
 import styles from "./Nav.module.css";
 import WhatsAppButton from "./WhatsAppButton";
 import HomeLink from "./HomeLink";
+import { slugify } from "@/lib/slugify";
+
+type Category = {
+  id: string;
+  name: string;
+};
 
 const links = [
   { href: "#somos", label: "Quiénes somos" },
@@ -14,7 +20,11 @@ const links = [
   { href: "#ubicacion", label: "Ubicación" },
 ];
 
-export default function Nav() {
+export default function Nav({
+  serviceCategories = [],
+}: {
+  serviceCategories?: Category[];
+}) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -31,11 +41,29 @@ export default function Nav() {
           />
         </HomeLink>
         <ul className={styles.links}>
-          {links.map((link) => (
-            <li key={link.href}>
-              <Link href={link.href}>{link.label}</Link>
-            </li>
-          ))}
+          {links.map((link) => {
+            const hasSubmenu =
+              link.href === "#servicios" && serviceCategories.length > 0;
+            return (
+              <li
+                key={link.href}
+                className={hasSubmenu ? styles.hasSubmenu : undefined}
+              >
+                <Link href={link.href}>{link.label}</Link>
+                {hasSubmenu && (
+                  <ul className={styles.submenu}>
+                    {serviceCategories.map((category) => (
+                      <li key={category.id}>
+                        <Link href={`#servicios-${slugify(category.name)}`}>
+                          {category.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            );
+          })}
         </ul>
         <WhatsAppButton
           className={styles.desktopOnly}
@@ -65,6 +93,21 @@ export default function Nav() {
             >
               {link.label}
             </Link>
+            {link.href === "#servicios" && serviceCategories.length > 0 && (
+              <ul className={styles.mobileSubmenu}>
+                {serviceCategories.map((category) => (
+                  <li key={category.id}>
+                    <Link
+                      href={`#servicios-${slugify(category.name)}`}
+                      className={styles.mobileSubLink}
+                      onClick={() => setOpen(false)}
+                    >
+                      {category.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
           </li>
         ))}
       </ul>

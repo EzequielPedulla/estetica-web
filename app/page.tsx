@@ -10,8 +10,17 @@ import Services from "@/components/Services";
 import Cursos from "@/components/Cursos";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import { createClient } from "@/lib/supabase/server";
 
-export default function Home() {
+export default async function Home() {
+  const supabase = await createClient();
+  const { data: categories } = await supabase
+    .from("categories")
+    .select("id, name, services!inner(id)")
+    .eq("services.active", true)
+    .order("sort_order")
+    .returns<{ id: string; name: string }[]>();
+
   return (
     <>
       <div className={styles.note}>
@@ -27,7 +36,7 @@ export default function Home() {
         </HomeLink>
       </div>
 
-      <Nav />
+      <Nav serviceCategories={categories ?? []} />
       <main>
         <Hero />
         <MarqueeBanner />
