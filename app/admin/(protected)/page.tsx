@@ -6,10 +6,12 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
   const adminClient = createAdminClient();
-  const [{ data: services }, { data: courses }] = await Promise.all([
-    adminClient.from("services").select("active"),
-    adminClient.from("courses").select("active"),
-  ]);
+  const [{ data: services }, { data: courses }, { data: categories }] =
+    await Promise.all([
+      adminClient.from("services").select("active"),
+      adminClient.from("courses").select("active"),
+      adminClient.from("categories").select("id"),
+    ]);
 
   const serviceStats = {
     total: services?.length ?? 0,
@@ -19,6 +21,7 @@ export default async function AdminPage() {
     total: courses?.length ?? 0,
     active: courses?.filter((c) => c.active).length ?? 0,
   };
+  const categoryCount = categories?.length ?? 0;
 
   return (
     <div>
@@ -44,6 +47,13 @@ export default async function AdminPage() {
             la web
           </span>
           <span className={styles.cardLink}>Gestionar cursos →</span>
+        </Link>
+
+        <Link href="/admin/categorias" className={styles.card}>
+          <span className={styles.cardEyebrow}>Categorías</span>
+          <span className={styles.cardCount}>{categoryCount}</span>
+          <span className={styles.cardMeta}>para ordenar los servicios</span>
+          <span className={styles.cardLink}>Gestionar categorías →</span>
         </Link>
       </div>
     </div>

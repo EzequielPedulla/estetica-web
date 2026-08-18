@@ -52,3 +52,21 @@ insert into courses (name, whatsapp_message, sort_order) values
 -- Si el campo queda vacío, el sitio arma el mensaje automáticamente con el nombre del servicio.
 -- Correr solo esta línea en Supabase Dashboard -> SQL Editor -> Run.
 alter table services add column if not exists whatsapp_message text;
+
+-- Migración: categorías de servicios (Uñas, Pestañas, Cejas, etc.).
+-- Correr este bloque en Supabase Dashboard -> SQL Editor -> Run.
+create table if not exists categories (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  sort_order int not null default 0,
+  created_at timestamptz not null default now()
+);
+
+alter table categories enable row level security;
+
+create policy "Public can read categories"
+  on categories for select
+  using (true);
+
+alter table services
+  add column if not exists category_id uuid references categories(id) on delete set null;

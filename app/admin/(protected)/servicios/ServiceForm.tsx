@@ -1,14 +1,21 @@
 import Image from "next/image";
 import styles from "./servicios.module.css";
 
+type Category = {
+  id: string;
+  name: string;
+};
+
 type ServiceFormProps = {
   action: (formData: FormData) => void;
+  categories: Category[];
   defaultValues?: {
     id?: string;
     name?: string;
     price?: string;
     description?: string;
     whatsapp_message?: string | null;
+    category_id?: string | null;
     sort_order?: number;
     active?: boolean;
     image_url?: string | null;
@@ -17,6 +24,7 @@ type ServiceFormProps = {
 
 export default function ServiceForm({
   action,
+  categories,
   defaultValues,
 }: ServiceFormProps) {
   return (
@@ -50,6 +58,27 @@ export default function ServiceForm({
           defaultValue={defaultValues?.description}
           rows={3}
         />
+      </label>
+      <label>
+        Categoría
+        <select
+          name="category_id"
+          defaultValue={defaultValues?.category_id ?? ""}
+        >
+          <option value="">Sin categoría</option>
+          {categories.map((category) => (
+            <option key={category.id} value={category.id}>
+              {category.name}
+            </option>
+          ))}
+        </select>
+        <span className={styles.hint}>
+          Se gestionan en{" "}
+          <a href="/admin/categorias" target="_blank" rel="noreferrer">
+            Categorías
+          </a>
+          .
+        </span>
       </label>
       <label>
         Mensaje de WhatsApp (opcional)

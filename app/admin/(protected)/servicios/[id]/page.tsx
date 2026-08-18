@@ -12,13 +12,16 @@ export default async function EditarServicioPage({
 }) {
   const { id } = await params;
   const supabase = createAdminClient();
-  const { data: service } = await supabase
-    .from("services")
-    .select(
-      "id, name, price, description, whatsapp_message, sort_order, active, image_url"
-    )
-    .eq("id", id)
-    .single();
+  const [{ data: service }, { data: categories }] = await Promise.all([
+    supabase
+      .from("services")
+      .select(
+        "id, name, price, description, whatsapp_message, category_id, sort_order, active, image_url"
+      )
+      .eq("id", id)
+      .single(),
+    supabase.from("categories").select("id, name").order("sort_order"),
+  ]);
 
   if (!service) {
     notFound();
@@ -27,7 +30,11 @@ export default async function EditarServicioPage({
   return (
     <div>
       <h1>Editar servicio</h1>
-      <ServiceForm action={updateService} defaultValues={service} />
+      <ServiceForm
+        action={updateService}
+        categories={categories ?? []}
+        defaultValues={service}
+      />
     </div>
   );
 }

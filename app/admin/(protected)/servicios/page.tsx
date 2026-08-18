@@ -14,6 +14,7 @@ type Service = {
   active: boolean;
   sort_order: number;
   image_url: string | null;
+  category: { name: string } | null;
 };
 
 function ServiceActions({
@@ -64,7 +65,9 @@ export default async function ServiciosPage() {
   const supabase = createAdminClient();
   const { data: services, error } = await supabase
     .from("services")
-    .select("id, name, price, active, sort_order, image_url")
+    .select(
+      "id, name, price, active, sort_order, image_url, category:categories(name)"
+    )
     .order("sort_order")
     .returns<Service[]>();
 
@@ -95,6 +98,7 @@ export default async function ServiciosPage() {
                 <tr>
                   <th>Imagen</th>
                   <th>Nombre</th>
+                  <th>Categoría</th>
                   <th>Precio</th>
                   <th>Orden</th>
                   <th>Estado</th>
@@ -108,6 +112,7 @@ export default async function ServiciosPage() {
                       <Thumb service={service} />
                     </td>
                     <td>{service.name}</td>
+                    <td>{service.category?.name ?? "—"}</td>
                     <td>{service.price}</td>
                     <td>{service.sort_order}</td>
                     <td>
@@ -130,6 +135,7 @@ export default async function ServiciosPage() {
                   <div className={styles.rowCardInfo}>
                     <span className={styles.rowCardName}>{service.name}</span>
                     <span className={styles.rowCardMeta}>
+                      {service.category?.name ?? "Sin categoría"} ·{" "}
                       {service.price} · Orden {service.sort_order}
                     </span>
                   </div>

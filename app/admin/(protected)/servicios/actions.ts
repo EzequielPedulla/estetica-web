@@ -15,6 +15,7 @@ function readServiceFields(formData: FormData) {
     price: String(formData.get("price") ?? "").trim(),
     description: String(formData.get("description") ?? "").trim(),
     whatsapp_message: String(formData.get("whatsapp_message") ?? "").trim() || null,
+    category_id: String(formData.get("category_id") ?? "").trim() || null,
     sort_order: Number(formData.get("sort_order") ?? 0),
     active: formData.get("active") === "on",
   };

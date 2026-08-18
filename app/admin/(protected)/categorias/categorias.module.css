@@ -1,0 +1,120 @@
+.header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.hint {
+  margin-bottom: 20px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--white);
+  border-radius: 10px;
+  border: 1px solid var(--beige-2);
+}
+
+.nameInput {
+  flex: 1;
+  min-width: 160px;
+  padding: 8px 10px;
+  border: 1px solid var(--beige-2);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.orderInput {
+  width: 70px;
+  padding: 8px 10px;
+  border: 1px solid var(--beige-2);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.count {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.rowActions {
+  display: flex;
+  gap: 8px;
+}
+
+.actionBtn {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--beige-2);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--brown);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.actionBtn:hover {
+  background: var(--beige);
+}
+
+.danger {
+  border-color: #e6bab5;
+  color: #b3261e;
+}
+
+.danger:hover {
+  background: #fbeae8;
+  border-color: #b3261e;
+}
+
+.empty {
+  padding: 20px;
+  background: var(--white);
+  border-radius: 10px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.newForm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  background: var(--beige);
+  border-radius: 10px;
+}
+
+.submit {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  background: var(--brown);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}

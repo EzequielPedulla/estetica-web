@@ -16,6 +16,7 @@ export default function ProtectedAdminLayout({
         <nav className={styles.nav}>
           <Link href="/admin">Panel</Link>
           <Link href="/admin/servicios">Servicios</Link>
+          <Link href="/admin/categorias">Categorías</Link>
           <Link href="/admin/cursos">Cursos</Link>
         </nav>
         <LogoutButton />
