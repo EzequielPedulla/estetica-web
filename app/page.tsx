@@ -14,12 +14,22 @@ import { createClient } from "@/lib/supabase/server";
 
 export default async function Home() {
   const supabase = await createClient();
-  const { data: categories } = await supabase
-    .from("categories")
-    .select("id, name, services!inner(id)")
-    .eq("services.active", true)
-    .order("sort_order")
-    .returns<{ id: string; name: string }[]>();
+  const [{ data: categories }, { data: services }] = await Promise.all([
+    supabase
+      .from("categories")
+      .select("id, name, services!inner(id)")
+      .eq("services.active", true)
+      .order("sort_order")
+      .returns<{ id: string; name: string }[]>(),
+    supabase
+      .from("services")
+      .select("id, name, price, category:categories(name)")
+      .eq("active", true)
+      .order("sort_order")
+      .returns<
+        { id: string; name: string; price: string; category: { name: string } | null }[]
+      >(),
+  ]);
 
   return (
     <>
@@ -36,7 +46,10 @@ export default async function Home() {
         </HomeLink>
       </div>
 
-      <Nav serviceCategories={categories ?? []} />
+      <Nav
+        serviceCategories={categories ?? []}
+        searchableServices={services ?? []}
+      />
       <main>
         <Hero />
         <MarqueeBanner />
