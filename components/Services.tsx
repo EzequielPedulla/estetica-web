@@ -103,7 +103,11 @@ export default async function Services() {
             )}
             <div className={styles.grid}>
               {group.services.map((service) => (
-                <div className={styles.card} key={service.id}>
+                <div
+                  className={styles.card}
+                  id={`servicio-${service.id}`}
+                  key={service.id}
+                >
                   {service.image_url && (
                     <div className={styles.imageWrap}>
                       <Image

@@ -216,11 +216,7 @@ export default function Nav({
                     {filteredServices.map((service) => (
                       <li key={service.id}>
                         <Link
-                          href={
-                            service.category
-                              ? `#servicios-${slugify(service.category.name)}`
-                              : "#servicios"
-                          }
+                          href={`#servicio-${service.id}`}
                           className={styles.searchResultRow}
                           onClick={closeSearch}
                         >
