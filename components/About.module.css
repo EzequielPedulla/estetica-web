@@ -7,10 +7,15 @@
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
   gap: 56px;
-  align-items: center;
+  align-items: start;
 }
 
 .info {
+  text-align: left;
+}
+
+.info .eyebrow,
+.info h2 {
   text-align: center;
 }
 
@@ -67,4 +72,20 @@
   margin-bottom: 14px;
   color: var(--text-muted);
   font-size: 18px;
+}
+
+.highlight {
+  padding-left: 16px;
+  border-left: 2px solid var(--pink-medium);
+  color: var(--brown-dark) !important;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.tagline {
+  margin-top: 4px;
+  margin-bottom: 0 !important;
+  font-family: var(--font-script), cursive;
+  font-size: 24px;
+  color: var(--pink-medium) !important;
 }
