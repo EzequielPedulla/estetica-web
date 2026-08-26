@@ -49,10 +49,49 @@
   font-size: 22px;
 }
 
-.desc {
-  margin-bottom: 14px;
+.teaserWrap {
+  position: relative;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.teaserClamp {
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
   font-size: 15px;
   color: var(--text-muted);
+}
+
+.teaserWrap::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), var(--white));
+  pointer-events: none;
+}
+
+.verMas {
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  margin-bottom: 16px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--pink-strong);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.verMas:hover {
+  color: var(--brown-dark);
 }
 
 .price {
@@ -61,4 +100,77 @@
   font-size: 14px;
   font-weight: 500;
   color: var(--brown);
+}
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(74, 58, 54, 0.45);
+}
+
+.modalPanel {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: var(--white);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+
+.modalImageWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--beige);
+  border-radius: 20px 20px 0 0;
+  overflow: hidden;
+}
+
+.modalClose {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: var(--blush);
+  color: var(--brown-dark);
+  cursor: pointer;
+}
+
+.modalClose:hover {
+  background: var(--pink);
+}
+
+.modalBody {
+  padding: 28px 32px 32px;
+}
+
+.modalBody h3 {
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+
+.modalBody .price {
+  margin-top: 0;
+}
+
+.modalDesc {
+  white-space: pre-line;
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.75;
+  margin: 20px 0 24px;
 }
